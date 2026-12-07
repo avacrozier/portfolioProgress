@@ -10,44 +10,65 @@
     --bodyFont: 'Times New Roman', Times, serif;
     --headerFont: "Fraunces", serif;
 }
+
+/* Lines 16-61 added with Claude to create thin-header style*/
+
+html { scroll-padding-top: 70px; }
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px clamp(20px, 5vw, 64px);
+    background: color-mix(in srgb, var(--myYellow) 93%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 2px solid var(--myRed);
+}
+
+.logo {
+    font-family: "Monoton", sans-serif;
+    font-size: 2.2rem;
+    line-height: 1;
+    color: var(--myRed);
+    text-decoration: none;
+}
+.logo:hover { color: var(--myBlue); }
+
+.nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 3vw, 36px);
+}
+.nav-list li { margin: 0; }
+.nav-list a {
+    font-family: var(--headerFont);
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--myBlue);
+    text-decoration: none;
+    padding: 6px 2px;
+    border-bottom: 2px solid transparent;
+}
+.nav-list a:hover { color: var(--myRed); border-bottom-color: var(--myRed); }
+.nav-list button { font-size: 1rem; padding: 4px 12px; }
+
+@media (max-width: 560px) {
+    .site-header { flex-direction: column; gap: 6px; }
+    .nav-list { flex-wrap: wrap; justify-content: center; }
+}
+
 body {
     background-color: var(--myYellow);
-    padding-top: 15px;
-}
-header {
-   /*Updated from Gemini's suggestions, see AI-Use.md*/
-    background-color: var(--myYellow);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 6px;               
-    border: 2px solid var(--myRed);
-    border-radius: 10px;
-    margin: 15px 16px;
-    padding: 16px 12px;
-    /*flex-wrap: nowrap;
-    min-width: 0;
-    gap: 1.25vw;
-    border: 2px solid var(--myRed);
-    border-radius: 10px;
-    margin: 15px 50px 15px 50px;*/
-    /* I used Copilot to shift my logo left so it wasn't right up against the border*/
-    /*padding: 0 15px 0 0;*/
 }
 img{
     max-width: 100%;
     display: block;
-}
-header > a {
-    /*Updated from Gemini's suggestions, see AI-Use.md*/
-    display: block;
-    width: 180px;            
-    max-width: 300px;
-    aspect-ratio: 1 / 1;
-    flex: none;
-    /*flex: 0 1 18.75vw;
-    min-width: 0;*/
 }
 .titles{
     display: flex;
@@ -59,42 +80,11 @@ header > a {
     min-width: 0;*/
 }
 .titles h1,
-.titles h2,
-nav ul{
-    margin: 0;
-}
-.titles h1,
 .titles h2{
     margin: 0; /*Updated from Gemini's suggestions, see AI-Use.md*/
     /*margin-left:1.875vw;*/
 }
-nav ul{
-    /*Updated from Gemini's suggestions, see AI-Use.md*/
-    list-style: none;
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    width: fit-content;
-    gap: 10px;
-    background-color: var(--myLightBlue);
-    border-radius: 8px;
-    padding: 8px 14px;
-    margin: 5px auto;  
-    /*list-style: none;
-    display:flex;
-    flex-direction: column;
-    gap: 1.25vw;
-    font-size: 1.5625vw;
-    font-weight: 40;
-    background-color: var(--myLightBlue);
-    border-radius: 0.625vw;
-    padding: 1.5vw;
-    text-align: center;
-    margin-top: 0;
-    margin-bottom: 0;*/
-}
+
 button{
     color: var(--myLightBlue);
     background-color: var(--myBlue);
@@ -104,33 +94,10 @@ button{
     font-family: var(--bodyFont);
     padding: 5px 10px;
 }
-nav button{
-    text-align: center;
-}
 a:hover{
     color: var(--myRed);
 }
-.navList{
-    color: var(--myBlue);
-    text-decoration:none;
-    font-size:1.875vw;
-}
-nav {
-    /*Updated from Gemini's suggestions, see AI-Use.md*/    
-    width: auto;            
-    display: flex;
-    justify-content: center; 
-    margin: 0 5px;
-    /*margin-left: auto;
-    margin-right:auto;
-    flex: 0 1 auto;
-    min-width: 0;*/
-}
-/*Updated from Gemini's suggestions, see AI-Use.md*/
-.navList,
-nav button {
-    font-size: 16px;
-}
+
 #name{
     /*Updated from Gemini's suggestions, see AI-Use.md*/
     color: var(--myRed);
@@ -158,30 +125,7 @@ nav button {
     font-weight: 400;
     /*font-style: normal;*/
 }
-.personalLogo{
-    /* Updated from Gemini's suggestions, see AI-Use.md*/
-    font-family: "Monoton", sans-serif;
-    font-weight: 30;
-    color: var(--myRed);
-    font-size: 40px;
-    margin: 0;
-    white-space: nowrap;
-    /*font-family: "Monoton", sans-serif;
-    font-weight: 30;
-    font-style: normal;
-    margin-left: 1.875vw;
-    margin-right: 1.875vw;
-    color: var(--myRed);
-    font-size: 6.25vw;
-    flex: 0 1 auto;
-    min-width: 0;
-    white-space: nowrap;*/
-}
-.navigation{
-    font-size: xx-large;
-    font-family: var(--bodyFont);
-    font-weight: 150;
-}
+
 .headshot {
     /* Updated from Gemini's suggestions, see AI-Use.md*/ 
     width: 100%;
@@ -271,11 +215,7 @@ li{
     font-family: var(--bodyFont);
     margin-left:10px;
 }
-nav li {
-    display: flex;
-    align-items: center;     
-    margin-left: 0;
-}
+
 #Affiliations ul{
     margin-left: 16px;
     margin-right: 16px;
@@ -395,14 +335,6 @@ h3 a:hover{
 }
 /* I used Gemini to create new Media Queries below*/
 @media (min-width: 320px) {
-    header {
-        margin: 15px 16px;
-        padding: 16px 12px;
-        gap: 6px;
-    }
-    header > a {
-        width: 210px;
-    }
     #name {
         font-size: 34px;
     }
@@ -411,7 +343,6 @@ h3 a:hover{
     }
 }
 @media (min-width: 480px) {
-    header,
     .section,
     #about,
     #contactInformation {
@@ -422,14 +353,6 @@ h3 a:hover{
     #Affiliations ul {
         margin-left: 24px;
         margin-right: 24px;
-    }
-    header {
-        margin: 15px 24px;
-        padding: 20px 16px;
-        gap: 8px;            
-    }
-    header > a {
-        width: 260px;
     }
     #name {
         font-size: 42px;
@@ -437,16 +360,8 @@ h3 a:hover{
     #welcome {
         font-size: 24px;
     }
-    .navList,
-    nav button {
-        font-size: 18px;
-    }
-    .personalLogo {
-        font-size: 52px;
-    }
 }
 @media (min-width: 768px) {
-    header,
     .section,
     #about,
     #contactInformation {
@@ -457,38 +372,6 @@ h3 a:hover{
     #Affiliations ul {
         margin-left: 30px;
         margin-right: 30px;
-    }
-    header {
-        flex-direction: row;
-        flex-wrap: nowrap;
-        align-items: center;       
-        text-align: left;
-        gap: clamp(10px, 1.5vw, 20px);
-        margin: 15px 30px;
-        padding: 0 18px 0 0;       
-        overflow: hidden;
-    }
-    header > a {
-        width: clamp(180px, 22vw, 260px);
-        height: clamp(180px, 22vw, 260px); 
-        flex: 0 0 auto;
-    }
-    .headshot {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        border-radius: 8px 0 0 8px;
-    }
-    .titles {
-        justify-content: center;
-        align-items: flex-start;
-        flex: 1 1 auto;
-        min-width: 0;
-        padding: 8px 0;
-    }
-    .titles h1,
-    .titles h2 {
-        margin-left: clamp(12px, 1.5vw, 24px);
     }
     #name {
         font-size: clamp(26px, 3.2vw, 48px);
@@ -497,43 +380,10 @@ h3 a:hover{
     #welcome {
         font-size: clamp(15px, 1.8vw, 26px);
     }
-    nav {
-        width: auto;
-        display: flex;
-        align-items: center;
-        margin-left: auto;
-        flex: 0 0 auto;
-        padding: 8px 0;
-    }
-    nav ul {
-        flex-direction: column;
-        flex-wrap: nowrap;
-        width: fit-content;         
-        min-width: 0;
-        gap: 6px;                  
-        padding: 10px 14px;
-        border-radius: 8px;
-
-    }
-    .navList {
-        font-size: 16px;
-    }
     button {
         border-radius: 6px;
         padding: 4px 10px;
         white-space: nowrap;
-    }
-    nav button {
-        font-size: 15px;
-    }
-    nav li {
-        font-size: 15px;
-    }
-    .personalLogo {
-        align-self: center;
-        margin-left: clamp(8px, 1.2vw, 20px);
-        margin-right: 6px;
-        font-size: clamp(44px, 4.8vw, 72px);
     }
     .gallery {
         flex-direction: row;
@@ -543,7 +393,6 @@ h3 a:hover{
     }
 }
 @media (min-width: 1024px) {
-    header,
     .section,
     #contactInformation {
         margin-left: 50px;
@@ -558,50 +407,15 @@ h3 a:hover{
         margin: 15px 40px;
         padding: 0 40px;
     }
-    header {
-        gap: 24px;
-        margin: 15px 50px;
-        padding-right: 30px;
-    }
-    header > a {
-        width: clamp(240px, 22vw, 300px);
-        height: clamp(240px, 22vw, 300px); 
-        max-width: 300px;
-        max-height: 300px;
-    }
-    .titles h1,
-    .titles h2 {
-        margin-left: 30px;
-    }
     #name {
         font-size: clamp(40px, 4vw, 68px);
     }
     #welcome {
         font-size: clamp(22px, 2.2vw, 38px);
     }
-    nav ul {
-        width: fit-content;
-        gap: 12px;
-        padding: 16px 22px;
-        border-radius: 10px;
-    }
-    .navList {
-        font-size: clamp(20px, 1.8vw, 28px);
-    }
     button {
         border-radius: 10px;
         padding: 6px 14px;
-    }
-    nav button {
-        font-size: clamp(18px, 1.6vw, 26px);
-    }
-    nav li {
-        font-size: clamp(16px, 1.5vw, 24px);
-    }
-    .personalLogo {
-        margin-left: 20px;
-        margin-right: 16px;
-        font-size: clamp(64px, 6vw, 100px);
     }
 }
 .footer {
