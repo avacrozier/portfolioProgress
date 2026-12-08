@@ -12,7 +12,7 @@
     --heroMax: 975px; /* Written by Claude */
 }
 
-/* Lines 16-103 updated with Claude to create new thin-header and hero style */
+/* Lines 16-100 updated with Claude to create new thin-header and hero style */
 
 html { scroll-padding-top: 70px; }
 
@@ -50,10 +50,12 @@ html { scroll-padding-top: 70px; }
     flex-wrap: wrap;
     justify-content: center;
 }
-.nav-list li { margin: 0; }
+.nav-list li { 
+    margin: 0; 
+}
 .nav-list a {
     font-family: var(--headerFont);
-    font-size: 1.05rem;
+    font-size: 1.3rem;
     font-weight: 500;
     color: var(--myBlue);
     text-decoration: none;
@@ -65,7 +67,7 @@ html { scroll-padding-top: 70px; }
     border-bottom-color: var(--myRed); 
 }
 .nav-list button { 
-    font-size: 1rem; 
+    font-size: 1.3rem; 
     padding: 4px 12px; 
 }
 
@@ -97,11 +99,6 @@ html { scroll-padding-top: 70px; }
     text-align: center;
 }
 
-.titles h1,
-.titles h2 {
-    margin: 0;
-}
-
 body {
     background-color: var(--myYellow);
 }
@@ -114,6 +111,10 @@ img{
 .titles h2{
     margin: 0; /*Updated from Gemini's suggestions, see AI-Use.md*/
     /*margin-left:1.875vw;*/
+}
+h2 {
+    letter-spacing: 0.02em;
+    font-style: italic;
 }
 
 button{
@@ -138,6 +139,8 @@ a:hover{
     font-weight: 400;
     line-height: 1.1;        
     margin-bottom: 2px;
+    /* I learned to do letter-spacing with Gemini */
+    letter-spacing: 0.005em;
 }
 #welcome{
     /* Updated from Gemini's suggestions, see AI-Use.md*/
@@ -147,6 +150,8 @@ a:hover{
     /*font-optical-sizing: auto;*/
     font-weight: 400;
     /*font-style: normal;*/
+    font-style: italic;
+    letter-spacing: 0.02em;
 }
 
 .section{
@@ -160,7 +165,7 @@ a:hover{
     font-style: normal;
     /* Updated with Gemini and Claude's suggestions, see AI-Use.md */
     margin: 15px 0;
-    padding: 0 20px;
+    padding: 5px 20px;
     /* Following lines added with Claude */
     display: flex;
     align-items: center;
@@ -210,7 +215,7 @@ h3{
     color: var(--myRed);
     font-size: 24px;
     font-family: var(--bodyFont);
-    text-decoration:none;
+    text-decoration: none;
 }
 #Projects article + article{
     margin-top: 15px;
@@ -223,7 +228,7 @@ article{
     background-color: var(--myLightBlue);
     border-radius: 10px;
     /* Updated with suggestions from Gemini, see AI-Use.md*/
-    padding: 16px;
+    padding: 30px;
 }
 article h3 {
     width: 100%;
@@ -240,6 +245,9 @@ li{
     font-family: var(--bodyFont);
     margin-left:10px;
 }
+.involvement li{
+    font-size: 18px;
+}
 
 /* #Affiliations ul was updated with Claude */
 
@@ -247,6 +255,7 @@ li{
     padding-inline: 0;
     display: grid;
     grid-template-columns: 1fr;
+    grid-auto-rows: 1fr;
     gap: 8px;
 }
 
@@ -256,11 +265,20 @@ li{
     box-sizing: border-box;
     width: auto;
     text-align: center;
+    font-size: 18px;
+    min-height: 130px;
+    padding: 20px;
     /* I used gemini to remove the bullet points*/
     list-style-type: none;
     background-color: var(--myLightBlue);
     border-radius: 10px;
     margin-left: 0;
+    font-family: var(--headerFont);
+} 
+
+#Affiliations ul :hover {
+    background-color: var(--myBlue);
+    color: var(--myYellow);
 }
 h3 a{
     color: var(--myRed);
@@ -306,7 +324,7 @@ h3 a:hover{
     text-decoration:none;
 }
 #contactInformation a:hover{
-    color: var(--myYellow);
+    color: var(--myBlue);
 }
 .gallery {
     display: flex;
@@ -336,12 +354,13 @@ h3 a:hover{
 }
 .photo-card p{
     margin-top: 12px;
-    font-size: 18px;
+    font-size: 16px;
     text-align: center;
 }
 .gallery2{
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
+    /* Grid template columns fixed with Copilot */
+    grid-template-columns: minmax(0, 1fr);
     column-gap: 15px;
     row-gap: 20px;
     align-items: center;
@@ -371,29 +390,53 @@ h3 a:hover{
 }
 /* I used Claude to create new Media Queries below*/
 @media (min-width: 320px) {
-    #name { font-size: 34px; }
-    #welcome { font-size: 20px; }
-    .headshot { width: min(100%, 260px); }
-    .section { font-size: 26px; }
+    #name { 
+        font-size: 34px; 
+    }
+    #welcome { 
+        font-size: 20px; 
+    }
+    .headshot { 
+        width: min(100%, 260px); 
+    }
+    .section { 
+        font-size: 26px; 
+    }
 }
 
 @media (min-width: 480px) {
-    main { padding: 0 24px; }
-    #name { font-size: 44px; }
-    #welcome { font-size: 26px; }
-    .headshot { width: min(100%, 300px); }
-    .section { font-size: 30px; }
-    #about { font-size: 22px; }
-    h3 { font-size: 28px; }
+    main { 
+        padding: 0 24px; 
+    }
+    #name { 
+        font-size: 44px; 
+    }
+    #welcome { 
+        font-size: 26px; 
+    }
+    .headshot { 
+        width: min(100%, 300px); 
+    }
+    .section { 
+        font-size: 30px; 
+    }
+    #about { 
+        font-size: 22px; 
+    }
+    h3 { 
+        font-size: 28px; 
+    }
     p,
-    li,
-    .photo-card p,
-    .footer { font-size: 20px; }
-    .description { font-size: 22px; }
-    #Affiliations ul {
-        grid-template-columns: repeat(2, 1fr);
-        grid-template-rows: repeat(2, auto);
-        grid-auto-flow: column;
+    .footer { 
+        font-size: 20px; 
+    }
+    .description,
+    .involvement li,
+    .photo-card p {
+         font-size: 18px; 
+        }
+    #Affiliations li {
+        font-size: 24px;
     }
     .contact-card {
         flex-direction: row;
@@ -410,8 +453,9 @@ h3 a:hover{
 }
 
 @media (min-width: 768px) {
-    main { padding: 0 30px; }
-
+    main { 
+        padding: 0 30px; 
+    }
     .site-header {
         flex-direction: row;
         gap: 0;
@@ -437,16 +481,45 @@ h3 a:hover{
     .section { font-size: 40px; }
     #about { font-size: 26px; }
     h3 { font-size: 35px; }
+    #Affiliations li { font-size: 30px; }
+    #Affiliations ul {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(2, minmax(130px, 1fr));
+        grid-auto-flow: column;
+    }
     p,
-    li,
-    .photo-card p,
     .footer { font-size: 25px; }
-    .description { font-size: 26px; }
+    .description,
+    .involvement li,
+    .photo-card p { font-size: 24px; }
 
     .gallery { flex-direction: row; }
     .photo-card { width: auto; }
     .photo-card img {
         max-width: 100%;
+    }
+    .format2 img {
+        aspect-ratio: 4/5;
+    }
+    #researchImage {
+        object-position: 25% 50%;
+    }
+    /* gallery2 rules improved with Copilot */
+    .gallery2 {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: start;
+    }
+    .gallery2 > .description,
+    .gallery2 > .involvement {
+        grid-column: 1;
+    }
+    .gallery2 > img {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        align-self: center;
+    }
+    .gallery2:not(:has(> .involvement)) > img {
+        grid-row: 1;
     }
     .contact-card { gap: 36px; }
     .contact-mark {
@@ -464,8 +537,6 @@ h3 a:hover{
     #name { font-size: 75px; }
     #welcome { font-size: 45px; }
     #about { font-size: 30px; }
-    .description { font-size: 30px; }
-
     button {
         border-radius: 10px;
         padding: 6px 14px;

@@ -941,3 +941,10 @@ I used Claude for one long session today, and commented where possible to disclo
     - What about adding the numbered sections using the same font as my logo and the logo to the left of my contact block?
     - like this?
     - make the font on the numbers smaller so they fit inside the line
+
+** 12/8/26 **
+
+After improving the content on my project cards, I wanted to fix formatting and used Copilot to do so.
+    ** Prompt: ** I want to shrink the main text on my photo-cards (descriptions and ul/li) and increase the negative space between the text and the border of the card by 15px. Make the description text the same size as the li text and the image captions. Also, make the involvement ul fall directly under the description and to the left of the image in web view for format2.
+    ** Prompt: ** Increase the size of my affiliations cards to 30px in web view, and proportionally adjust to match in mobile
+    ** Prompt: ** Increase the padding on those affiliations cards as well, making them all the same size, and stacking in mobile.
