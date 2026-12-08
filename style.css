@@ -194,10 +194,11 @@ main{
     margin-top: 15px;
     padding: 0 16px;
 }
-/* The next rule was added with Claude */
+
+/* The next rule was added with Claude and corrected with Gemini */
 
 main > section:not(.hero) {
-    width: min(100%, calc(var(--heroMax) + 60px));
+    width: min(100%, var(--heroMax) + 60px);
     margin-inline: auto;
 }
 #about{
