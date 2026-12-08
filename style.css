@@ -293,7 +293,10 @@ h3 a:hover{
     margin: 0;
 }
 .photo-card img{
-    width: 100%;
+     width: 100%;
+    /* max-width and margin-inline added with Claude */
+    max-width: 275px;
+    margin-inline: auto;
     height: auto;
     display: block;
     object-fit: cover;
@@ -316,7 +319,10 @@ h3 a:hover{
     width: 100%;
 }
 .gallery2 img{
-    width: 70%;
+    /* max-width and margin-inline added with Claude */
+    width: 100%;
+    max-width: 275px;
+    margin-inline: auto;
     height: auto;
     display: block;
     object-fit: cover;
@@ -326,6 +332,12 @@ h3 a:hover{
 }
 #borderexception {
     border-color: transparent;
+}
+.footer {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 18px;
+    text-align: center;
+    font-weight: 500;
 }
 /* I used Claude to create new Media Queries below*/
 @media (min-width: 320px) {
@@ -391,6 +403,9 @@ h3 a:hover{
 
     .gallery { flex-direction: row; }
     .photo-card { width: auto; }
+    .photo-card img {
+        max-width: 100%;
+    }
 }
 
 @media (min-width: 1024px) {
@@ -408,10 +423,7 @@ h3 a:hover{
         border-radius: 10px;
         padding: 6px 14px;
     }
+    .gallery2 img {
+    max-width: 70%;
 }
-.footer {
-    font-family: 'Times New Roman', Times, serif;
-    font-size: 18px;
-    text-align: center;
-    font-weight: 500;
 }
