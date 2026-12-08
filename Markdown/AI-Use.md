@@ -905,3 +905,39 @@ This process took extreme amounts of trouble shooting. I will attach all of my p
     **Prompt:** why is the text stacking with the nav in this case? the nav could be narrower
     the second screenshot also shows an example of a non-square headshot
     **Prompt:** the border of the header should always align with the border of the sections and articles.
+
+** 12/7/26 **
+
+I used Claude for one long session today, and commented where possible to disclose AI usage. Below are my prompts used.
+    - how do I make the header of the first repo look like the thin header of the second one?
+    is the first repo
+    is the second repo
+    - do not use in line styling
+    - tell me exactly what lines to delete for step 2
+    - I like the thick name and headshot style of the name, welcome, and headshot in the original one but it looks too much like a formulaic vibe coded introduction. Recreate it with the headshot 4:3, with a red border, and move the text to be right aligned and bottom justified against the headshot. It should have 15px of padding between the headshot and text.
+    - no, make the headshot 3:4 and the text to the left of the headshot but right-aligned.
+    - Center the hero on screen, make the headshot 4:5, make the text size 75px for the name and 60px for the welcome, and increase the padding to 40px
+    - how do I add a drop shadow to my headshot
+    - how to do a border radius with no borders
+    - that doesn't work
+    - it's still not working
+    - both the border radius and the drop shadow aren't working. I also want to do a border radius only on the top two corners so that it creates a half arch
+    - it's still not working
+    - restore to this point, I was using the wrong branch:
+    - I like the thick name and headshot style of the name, welcome, and headshot in the original one but it looks too much like a formulaic vibe coded introduction. Recreate it with the headshot 4:3, with a red border, and move the text to be right aligned and bottom justified against the headshot. It should have 15px of padding between the headshot and text.
+    - how do I achieve the hero section with a 75px name, 45px welcome, and half-arch headshot that has a 4:5 ratio and var(--myred) drop shadow?
+    - do I need to delete anything?
+    - okay now do the right-aligned text at right of the headshot
+    - I want the headshot to the right of the text
+    - center the hero on the page and increase the padding between the text and image to 50px
+    - currently, there is a large distance between the edges of the hero visually and the edges of the other sections. I want to increase the white space and horizontal padding on other sections, with everything extending 30px on each side past the hero maximum
+    - increase the padding between the name and welcome and the image to 75px, and update other rules to match those widths
+    - I need my design to be mobile first, with at least 4 breakpoints. help me - redesign media queries with breakpoints at the previous standard values
+    - In mobile, align the name and welcome to the center and move it under the headshot. Also, make sure the hero is centered on the page in all views and that all sections following it are also centered.
+    - on web, the hero is either not centered or there is some extra padding somewhere in the sections below creating that illusion.
+    - how do I make sure the stacked images are 150px wide max in the cards in mobile view?
+    - like this?
+    - 150px is too small, how about 200?
+    - What about adding the numbered sections using the same font as my logo and the logo to the left of my contact block?
+    - like this?
+    - make the font on the numbers smaller so they fit inside the line
