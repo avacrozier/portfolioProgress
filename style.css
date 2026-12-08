@@ -9,9 +9,10 @@
     --myDarkModeLightBlue:#490B00;
     --bodyFont: 'Times New Roman', Times, serif;
     --headerFont: "Fraunces", serif;
+    --heroMax: 975px; /* Written by Claude */
 }
 
-/* Lines 16-61 added with Claude to create thin-header style*/
+/* Lines 16-103 updated with Claude to create new thin-header and hero style */
 
 html { scroll-padding-top: 70px; }
 
@@ -26,6 +27,8 @@ html { scroll-padding-top: 70px; }
     background: color-mix(in srgb, var(--myYellow) 93%, transparent);
     backdrop-filter: blur(8px);
     border-bottom: 2px solid var(--myRed);
+    flex-direction: column;
+    gap: 6px;
 }
 
 .logo {
@@ -44,6 +47,8 @@ html { scroll-padding-top: 70px; }
     display: flex;
     align-items: center;
     gap: clamp(14px, 3vw, 36px);
+    flex-wrap: wrap;
+    justify-content: center;
 }
 .nav-list li { margin: 0; }
 .nav-list a {
@@ -55,12 +60,46 @@ html { scroll-padding-top: 70px; }
     padding: 6px 2px;
     border-bottom: 2px solid transparent;
 }
-.nav-list a:hover { color: var(--myRed); border-bottom-color: var(--myRed); }
-.nav-list button { font-size: 1rem; padding: 4px 12px; }
+.nav-list a:hover { 
+    color: var(--myRed); 
+    border-bottom-color: var(--myRed); 
+}
+.nav-list button { 
+    font-size: 1rem; 
+    padding: 4px 12px; 
+}
 
-@media (max-width: 560px) {
-    .site-header { flex-direction: column; gap: 6px; }
-    .nav-list { flex-wrap: wrap; justify-content: center; }
+.hero {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 20px;
+    width: min(calc(100% - 60px), var(--heroMax));
+    margin: 30px auto;
+}
+
+.headshot {
+    width: min(100%, 220px);
+    flex: none;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 999px 999px 0 0;
+    box-shadow: 8px 8px 0 var(--myRed);
+    object-position: 65% 50%;
+}
+
+.titles {
+    flex: 0 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.titles h1,
+.titles h2 {
+    margin: 0;
 }
 
 body {
@@ -70,15 +109,7 @@ img{
     max-width: 100%;
     display: block;
 }
-.titles{
-    display: flex;
-    flex-direction: column;
-    /*Updated from Gemini's suggestions, see AI-Use.md*/
-    align-items: center;
-    width: 100%;
-    /*flex: 1 1 auto;
-    min-width: 0;*/
-}
+
 .titles h1,
 .titles h2{
     margin: 0; /*Updated from Gemini's suggestions, see AI-Use.md*/
@@ -88,11 +119,12 @@ img{
 button{
     color: var(--myLightBlue);
     background-color: var(--myBlue);
-    font-size:1.875vw;
+    font-size:1rem;
     font-weight: 650;
-    border-radius: 0.625vw;
+    border-radius: 6px;
     font-family: var(--bodyFont);
     padding: 5px 10px;
+    white-space: nowrap;
 }
 a:hover{
     color: var(--myRed);
@@ -101,59 +133,33 @@ a:hover{
 #name{
     /*Updated from Gemini's suggestions, see AI-Use.md*/
     color: var(--myRed);
-    font-size: 32px;
+    font-size: 30px;
     font-family: var(--headerFont);
     font-weight: 400;
     line-height: 1.1;        
     margin-bottom: 2px;
-    /* I took the following 7 lines from fonts.google.com 
-    font-family: var(--headerFont);
-    font-weight: 400;
-    font-optical-sizing: auto;
-    font-style: normal;
-    font-variation-settings:
-    "SOFT" 0,
-    "WONK" 0;*/
 }
 #welcome{
     /* Updated from Gemini's suggestions, see AI-Use.md*/
     color: var(--myBlue);
-    font-size: 20px;
-    /*font-size: 2.5vw;*/
+    font-size: 18px;
     font-family: var(--bodyFont);
     /*font-optical-sizing: auto;*/
     font-weight: 400;
     /*font-style: normal;*/
 }
 
-.headshot {
-    /* Updated from Gemini's suggestions, see AI-Use.md*/ 
-    width: 100%;
-    height: 100%;
-    aspect-ratio: 1 / 1;  
-    object-fit: cover;
-    border-radius: 10px;    
-    display: block;
-    margin: 0;
-    /*width: 100%;
-    height: auto;
-    aspect-ratio: 1;
-    object-fit: cover;
-    border-radius: 10px; 
-    display: block;
-    margin: 0;*/
-}
 .section{
     color: var(--myYellow);
     background-color:var(--myBlue);
     border-radius:10px;
-    font-size: 40px;
+    font-size: 24px;
     font-family: var(--bodyFont);
     font-optical-sizing: auto;
     font-weight: 200;
     font-style: normal;
-    /* Updated with Gemini's suggestions, see AI-Use.md */
-    margin: 15px 16px;
+    /* Updated with Gemini and Claude's suggestions, see AI-Use.md */
+    margin: 15px 0;
     padding: 0 20px;
 }
 #About,
@@ -167,21 +173,28 @@ main{
     flex-direction: column;
     gap: 15px;
     margin-top: 15px;
+    padding: 0 16px;
+}
+/* The next rule was added with Claude */
+
+main > section:not(.hero) {
+    width: min(100%, calc(var(--heroMax) + 60px));
+    margin-inline: auto;
 }
 #about{
-    /* Updated with suggestions from Gemini, see AI-Use.md*/
-    margin: 15px 16px;
+    /* Updated with suggestions from Gemini and Claude, see AI-Use.md*/
+    margin: 15px 0;
     padding: 0 16px;
-    font-size: 30px;
+    font-size: 18px;
 }
 p {
     color: var(--myRed);
-    font-size: 25px;
+    font-size: 18px;
     font-family: var(--bodyFont);
 }
 h3{
     color: var(--myRed);
-    font-size: 35px;
+    font-size: 24px;
     font-family: var(--bodyFont);
     text-decoration:none;
 }
@@ -196,8 +209,6 @@ article{
     background-color: var(--myLightBlue);
     border-radius: 10px;
     /* Updated with suggestions from Gemini, see AI-Use.md*/
-    margin-left: 16px;
-    margin-right: 16px;
     padding: 16px;
 }
 article h3 {
@@ -207,24 +218,24 @@ article h3 {
 .description{
     color:var(--myBlue);
     flex: 1;
-    font-size: 30px;
+    font-size: 18px;
 }
 li{
     color: var(--myBlue);
-    font-size: 25px;
+    font-size: 18px;
     font-family: var(--bodyFont);
     margin-left:10px;
 }
 
-#Affiliations ul{
-    margin-left: 16px;
-    margin-right: 16px;
+/* #Affiliations ul was updated with Claude */
+
+#Affiliations ul {
     padding-inline: 0;
     display: grid;
-    grid-template-columns: repeat(8, 1fr);
-    grid-template-rows: repeat(2, auto);
+    grid-template-columns: 1fr;
     gap: 8px;
 }
+
 #Affiliations li{
     display: grid;
     place-items: center;
@@ -235,24 +246,7 @@ li{
     list-style-type: none;
     background-color: var(--myLightBlue);
     border-radius: 10px;
-}
-#a1 {
-    grid-column: span 4 / span 4;
-}
-#a2{
-    grid-column: span 4 / span 4;
-    grid-column-start: 1;
-    grid-row-start: 2;
-}
-#a3 {
-    grid-column: span 4 / span 4;
-    grid-column-start: 5;
-    grid-row-start: 1;
-}
-#a4{
-    grid-column: span 4 / span 4;
-    grid-column-start: 5;
-    grid-row-start: 2;
+    margin-left: 0;
 }
 h3 a{
     color: var(--myRed);
@@ -270,8 +264,8 @@ h3 a:hover{
     background-color:var(--myLightBlue);
     border-radius:10px;
     font-style: normal;
-    /* Updated with suggestions from Gemini, see AI-Use.md*/
-    margin: 15px 16px;
+    /* Updated with suggestions from Gemini and Claude, see AI-Use.md*/
+    margin: 15px 0;
     padding: 10px 20px;
 }
 #Contact address{
@@ -309,7 +303,7 @@ h3 a:hover{
 }
 .photo-card p{
     margin-top: 12px;
-    font-size: 25px;
+    font-size: 18px;
     text-align: center;
 }
 .gallery2{
@@ -333,86 +327,83 @@ h3 a:hover{
 #borderexception {
     border-color: transparent;
 }
-/* I used Gemini to create new Media Queries below*/
+/* I used Claude to create new Media Queries below*/
 @media (min-width: 320px) {
-    #name {
-        font-size: 34px;
-    }
-    #welcome {
-        font-size: 20px;
-    }
+    #name { font-size: 34px; }
+    #welcome { font-size: 20px; }
+    .headshot { width: min(100%, 260px); }
+    .section { font-size: 26px; }
 }
+
 @media (min-width: 480px) {
-    .section,
-    #about,
-    #contactInformation {
-        margin-left: 24px;
-        margin-right: 24px;
-    }
-    article,
+    main { padding: 0 24px; }
+    #name { font-size: 44px; }
+    #welcome { font-size: 26px; }
+    .headshot { width: min(100%, 300px); }
+    .section { font-size: 30px; }
+    #about { font-size: 22px; }
+    h3 { font-size: 28px; }
+    p,
+    li,
+    .photo-card p,
+    .footer { font-size: 20px; }
+    .description { font-size: 22px; }
     #Affiliations ul {
-        margin-left: 24px;
-        margin-right: 24px;
-    }
-    #name {
-        font-size: 42px;
-    }
-    #welcome {
-        font-size: 24px;
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(2, auto);
+        grid-auto-flow: column;
     }
 }
+
 @media (min-width: 768px) {
-    .section,
-    #about,
-    #contactInformation {
-        margin-left: 30px;
-        margin-right: 30px;
-    }
-    article,
-    #Affiliations ul {
-        margin-left: 30px;
-        margin-right: 30px;
-    }
-    #name {
-        font-size: clamp(26px, 3.2vw, 48px);
-        white-space: nowrap;
-    }
-    #welcome {
-        font-size: clamp(15px, 1.8vw, 26px);
-    }
-    button {
-        border-radius: 6px;
-        padding: 4px 10px;
-        white-space: nowrap;
-    }
-    .gallery {
+    main { padding: 0 30px; }
+
+    .site-header {
         flex-direction: row;
+        gap: 0;
     }
-    .photo-card {
-        width: auto;
+    .nav-list {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
     }
+    .hero {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 40px;
+    }
+    .headshot { width: 220px; }
+    .titles {
+        flex: 0 1 auto;
+        align-items: flex-end;
+        text-align: right;
+    }
+    #name { font-size: 56px; }
+    #welcome { font-size: 34px; }
+    .section { font-size: 40px; }
+    #about { font-size: 26px; }
+    h3 { font-size: 35px; }
+    p,
+    li,
+    .photo-card p,
+    .footer { font-size: 25px; }
+    .description { font-size: 26px; }
+
+    .gallery { flex-direction: row; }
+    .photo-card { width: auto; }
 }
+
 @media (min-width: 1024px) {
-    .section,
-    #contactInformation {
-        margin-left: 50px;
-        margin-right: 50px;
-    }
-    article,
-    #Affiliations ul {
-        margin-left: 50px;
-        margin-right: 50px;
-    }
-    #about {
-        margin: 15px 40px;
-        padding: 0 40px;
-    }
-    #name {
-        font-size: clamp(40px, 4vw, 68px);
-    }
-    #welcome {
-        font-size: clamp(22px, 2.2vw, 38px);
-    }
+    main { padding: 0 50px; }
+
+    .hero { gap: 75px; }
+    .headshot { width: clamp(240px, 25vw, 360px); }
+
+    #name { font-size: 75px; }
+    #welcome { font-size: 45px; }
+    #about { font-size: 30px; }
+    .description { font-size: 30px; }
+
     button {
         border-radius: 10px;
         padding: 6px 14px;
@@ -420,7 +411,7 @@ h3 a:hover{
 }
 .footer {
     font-family: 'Times New Roman', Times, serif;
-    font-size: 25px;
+    font-size: 18px;
     text-align: center;
     font-weight: 500;
 }
