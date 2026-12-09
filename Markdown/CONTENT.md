@@ -1,5 +1,5 @@
 # About
-Hi, I'm Ava. I'm currently a sophomore at Michigan State University pursuing dual degrees in Business Management and Informaiton Science. <br> I'm passionate about live music, connecting fan communities, and supporting artists through strong leadership.
+Hi, I'm Ava. I'm currently a sophomore at Michigan State University pursuing dual degrees in Business Management and Information Science. <br> I'm passionate about live music, connecting fan communities, and supporting artists through strong leadership.
 
 # Projects new
 # Project 1: Coffeeshop Concerts

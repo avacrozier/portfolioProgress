@@ -37,12 +37,12 @@ ScrollReveal().reveal('.scrollRevealParts', {delay:200});
 
 /* I used Claude to check my work, and used this block of suggested text so the Typed function works properly with the text still in the HTML*/
 const aboutEl = document.getElementById('about');
-const aboutText = aboutEl.innerHTML;          
+const aboutText = aboutEl.innerHTML;
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 if (!reduceMotion) {
-    aboutEl.style.minHeight = aboutEl.offsetHeight + 'px';  
-    aboutEl.innerHTML = '';                                 
+    aboutEl.style.minHeight = aboutEl.offsetHeight + 'px';
+    aboutEl.innerHTML = '';
 
     new Typed('#about', {
         strings: [aboutText],
