@@ -12,9 +12,11 @@
     --heroMax: 975px; /* Written by Claude */
 }
 
-/* Lines 16-100 updated with Claude to create new thin-header and hero style */
+/* Lines 17-100 updated with Claude to create new thin-header and hero style */
 
-html { scroll-padding-top: 70px; }
+html { 
+    scroll-padding-top: 70px; 
+}
 
 .site-header {
     position: sticky;
@@ -101,6 +103,7 @@ html { scroll-padding-top: 70px; }
 
 body {
     background-color: var(--myYellow);
+    isolation: isolate; /* Added with Copilot */
 }
 img{
     max-width: 100%;
@@ -132,6 +135,9 @@ a:hover{
 }
 
 #name{
+    padding: 5px;
+    background-color: var(--myYellow);
+    border-radius: 10px;
     /*Updated from Gemini's suggestions, see AI-Use.md*/
     color: var(--myRed);
     font-size: 30px;
@@ -143,6 +149,9 @@ a:hover{
     letter-spacing: 0.005em;
 }
 #welcome{
+    padding: 5px;
+    background-color: var(--myYellow);
+    border-radius: 10px;
     /* Updated from Gemini's suggestions, see AI-Use.md*/
     color: var(--myBlue);
     font-size: 18px;
@@ -195,13 +204,17 @@ main{
     padding: 0 16px;
 }
 
-/* The next rule was added with Claude and corrected with Gemini */
+/* The next rule was added with Claude and corrected with Gemini and Copilot */
 
 main > section:not(.hero) {
-    width: min(100%, var(--heroMax) + 60px);
+    width: 100%;
+    max-width: calc(var(--heroMax) + 60px);
     margin-inline: auto;
 }
+
 #about{
+    background-color: var(--myYellow);
+    border-radius: 10px;
     /* Updated with suggestions from Gemini and Claude, see AI-Use.md*/
     margin: 15px 0;
     padding: 0 16px;
@@ -288,9 +301,6 @@ h3 a{
 h3 a:hover{
     color: var(--myBlue);
 }
-.caption{
-    font-size: 20px;
-}
 #contactInformation {
     font-family: var(--bodyFont);
     color: var(--myRed);
@@ -347,15 +357,16 @@ h3 a:hover{
     max-width: 275px;
     margin-inline: auto;
     height: auto;
-    display: block;
     object-fit: cover;
     aspect-ratio: 4/3;
     border-radius: 10px;
     border: 2px solid var(--myBlue);
 }
-.photo-card p{
+.photo-card figcaption{
     margin-top: 12px;
+    color: var(--myRed);
     font-size: 16px;
+    font-family: var(--bodyFont);
     text-align: center;
 }
 .gallery2{
@@ -374,7 +385,6 @@ h3 a:hover{
     max-width: 275px;
     margin-inline: auto;
     height: auto;
-    display: block;
     object-fit: cover;
     aspect-ratio: 4/3;
     border-radius: 10px;
@@ -384,11 +394,47 @@ h3 a:hover{
     border-color: transparent;
 }
 .footer {
+    background-color: var(--myYellow);
+    border-radius: 10px;
     font-family: 'Times New Roman', Times, serif;
     font-size: 18px;
     text-align: center;
     font-weight: 500;
 }
+
+/* Added with Copilot to move cursor highlight to CSS */
+
+.cursor-highlight {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+    transform: translate(-50%, -50%);
+    background:
+        radial-gradient(
+            circle,
+            color-mix(in srgb, var(--myRed) 20%, transparent) 1.4px,
+            transparent 1.8px
+        ) 0 0 / 6px 6px,
+        radial-gradient(
+            circle,
+            color-mix(in srgb, var(--myRed) 10%, transparent),
+            color-mix(in srgb, var(--myRed) 4%, transparent) 42%,
+            transparent 76%
+        );
+    mask-image: radial-gradient(
+        circle,
+        #000 15%,
+        rgba(0, 0, 0, .8) 42%,
+        transparent 74%
+    );
+    mix-blend-mode: soft-light;
+}
+
 /* I used Claude to create new Media Queries below*/
 @media (min-width: 320px) {
     #name { 
@@ -432,8 +478,7 @@ h3 a:hover{
         font-size: 20px; 
     }
     .description,
-    .involvement li,
-    .photo-card p {
+    .photo-card figcaption {
          font-size: 18px; 
         }
     #Affiliations li {
@@ -477,12 +522,25 @@ h3 a:hover{
         align-items: flex-end;
         text-align: right;
     }
-    #name { font-size: 56px; }
-    #welcome { font-size: 34px; }
-    .section { font-size: 40px; }
-    #about { font-size: 26px; }
-    h3 { font-size: 35px; }
-    #Affiliations li { font-size: 30px; }
+    #name { 
+        font-size: 56px; 
+    }
+    #welcome { 
+        font-size: 34px;
+        margin-bottom: 35px;
+    }
+    .section { 
+        font-size: 40px; 
+    }
+    #about { 
+        font-size: 26px; 
+    }
+    h3 {
+        font-size: 35px; 
+    }
+    #Affiliations li { 
+        font-size: 30px; 
+    }
     #Affiliations ul {
         grid-template-columns: repeat(2, 1fr);
         grid-template-rows: repeat(2, minmax(130px, 1fr));
@@ -492,7 +550,7 @@ h3 a:hover{
     .footer { font-size: 25px; }
     .description,
     .involvement li,
-    .photo-card p { font-size: 24px; }
+    .photo-card figcaption { font-size: 24px; }
 
     .gallery { flex-direction: row; }
     .photo-card { width: auto; }

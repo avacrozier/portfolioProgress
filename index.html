@@ -9,9 +9,6 @@
     <title>Ava Crozier Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Monoton&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="slick-vendor.css">
     <link rel="stylesheet" href="style.css">
@@ -30,7 +27,7 @@
             <li><a href="#Projects">Projects</a></li>
             <li><a href="#Affiliations">Affiliations</a></li>
             <li><a href="#Contact">Contact</a></li>
-            <li><button id="darkModeToggle">Dark Mode</button></li>
+            <li><button id="darkModeToggle" type="button" aria-pressed="false">Dark Mode</button></li>
         </ul>
     </nav>
 </header>
@@ -41,7 +38,7 @@
                 <h1 id="name">Ava Crozier</h1>
                 <h2 id="welcome">Welcome to my portfolio.</h2>
             </div>
-            <img class="headshot" src="Old-Images/ava-headshot.jpeg" alt="Here's a picture of me">
+            <img class="headshot" src="Images/ava-headshot.jpeg" alt="Ava Crozier">
         </section>
         <section id="About">
             <h2 class="section"><span class="num">01</span>About</h2> <!-- Span classes on section h2s added with Claude-->
@@ -49,9 +46,9 @@
         </section>
         <section id="Projects" class="scrollRevealParts">
             <h2 class="section"><span class="num">02</span>Projects</h2>
-            <div class="slickClass">
-            <article class="format1">
-                <h3><a href="https://www.instagram.com/coffeeshopconcerts/?hl=en" target="blank">Coffeeshop Concerts</a></h3>
+            <div class="slickClass" role="region" aria-roledescription="carousel" aria-label="Projects">
+            <article>
+                <h3><a href="https://www.instagram.com/coffeeshopconcerts/?hl=en" target="_blank" rel="noopener" aria-label="Coffeeshop Concerts (opens in a new tab)">Coffeeshop Concerts</a></h3>
                 <p class="description">Coffeeshop Concerts is a foundation dedicated to bringing live music into my community, providing performance experience for aspiring musicians, and giving back to youth music programs. Started in Orange County, CA, it now hosts a frequent concert series at Tuscan Cafe in Northville, MI.</p>
                 <ul class="involvement">
                     <li>Role: Founder and Director</li>
@@ -61,21 +58,21 @@
                 </ul>
                 <div class="gallery">
                     <figure class="photo-card">
-                        <img class="example1" src="Images/cc-production.jpeg" alt="">
-                        <p class="caption1">Concert Promotion and Production</p>
+                        <img src="Images/cc-production.jpeg" alt="Concert setup for Coffeeshop Concerts">
+                        <figcaption>Concert Promotion and Production</figcaption>
                     </figure>
                     <figure class="photo-card">
-                        <img class="example2" src="Images/cc-fundraising.jpeg" alt="">
-                        <p class="caption2">Fundraising for Youth Music Programs</p>
+                        <img src="Images/cc-fundraising.jpeg" alt="Donation presentation for Coffeeshop Concerts">
+                        <figcaption>Fundraising for Youth Music Programs</figcaption>
                     </figure>
                     <figure class="photo-card">
-                    <img class="example3" src="Images/cc-mentorship.jpeg" alt="">
-                    <p class="caption3">Mentorship for Younger Students</p>
+                        <img src="Images/cc-mentorship.jpeg" alt="Younger students I've mentored through Coffeeshop Concerts">
+                        <figcaption>Mentorship for Younger Students</figcaption>
                     </figure>
                 </div>
             </article>
-            <article class="format1">
-                <h3><a href="https://www.instagram.com/msusmbc/" target="blank">Spartan Music Business Club</a></h3>
+            <article>
+                <h3><a href="https://www.instagram.com/msusmbc/" target="_blank" rel="noopener" aria-label="Spartan Music Business Club (opens in a new tab)">Spartan Music Business Club</a></h3>
                 <p class="description">The Spartan Music Business Club focuses on bridging the gap between students and the music industry through professional development and hands-on concert production experience. As the only organization of our kind on campus, we provide an educational and social community for aspiring industry professsionals, musicians, and music lovers.</p>
                 <ul class="involvement">
                     <li>Role: Founder and President</li>
@@ -85,21 +82,21 @@
                 </ul>
                 <div class="gallery">
                     <figure class="photo-card">
-                        <img class="example1" src="Images/smbc-speakers.JPG" alt="">
-                    <p class="caption1">Bi-Monthly Guest Speaker Series</p>
+                        <img src="Images/smbc-speakers.JPG" alt="Guest speaker at a SMBC meeting">
+                        <figcaption>Bi-Monthly Guest Speaker Series</figcaption>
                     </figure>
                     <figure class="photo-card">
-                        <img class="example2" src="Images/smbc-events.jpg" alt="">
-                        <p class="caption2">Live Music and Membership Events</p>
+                        <img src="Images/smbc-events.jpg" alt="SMBC Halloween Concert performance">
+                        <figcaption>Live Music and Membership Events</figcaption>
                     </figure>
                     <figure class="photo-card">
-                        <img class="example3" src="Images/smbc-collabs.jpeg" alt="">
-                        <p class="caption3">Sony Music Nashville Collaboration</p>
+                        <img src="Images/smbc-collabs.jpeg" alt="Collaboration with Sony Music Nashville on Zach John King's album, I'm What You Get">
+                        <figcaption>Sony Music Nashville Collaboration</figcaption>
                     </figure>
                 </div>
             </article>
             <article class="format2">
-                <h3><a href="https://www.boguestreetrecords.com/" target="blank">Bogue Street Records</a></h3>
+                <h3><a href="https://www.boguestreetrecords.com/" target="_blank" rel="noopener" aria-label="Bogue Street Records (opens in a new tab)">Bogue Street Records</a></h3>
                 <div class="gallery2">
                     <p class="description">Bogue Street Records is MSU's resident on-campus record label. Founded in December 2025, it provides resources for local musicians and has release two full-length studio albums. Three further releases featuring student artists are planned for May 2027 through the Student Incubator Program, a selective grant provided by the label.</p>
                     <ul class="involvement">
@@ -107,12 +104,12 @@
                         <li>Start Date: January 2026</li>
                         <li>Duties: contribute to monthly meetings discussing label activities, research and plan events for artists, analyze new demo submissions and vote on new projects</li>
                     </ul>
-                    <img src="Images/bsr-event.jpg" alt="">                    
+                    <img src="Images/bsr-event.jpg" alt="Artist performing at a Bogue Street Records Event">                    
                 </div>
             </article>
                 
             <article class="format2">
-                <h3><a href="https://msuflise.wordpress.com/" target="blank">Future Leaders in Sports and Entertainment</a></h3>
+                <h3><a href="https://msuflise.wordpress.com/" target="_blank" rel="noopener" aria-label="Future Leaders in Sports and Entertainment (opens in a new tab)">Future Leaders in Sports and Entertainment</a></h3>
                 <div class="gallery2">
                     <p class="description">Future Leaders in Sports and Entertainment (FLISE) is the Broad College of Business's leading student organization for those interested in the field. With 50+ members, it hosts bi-weekly guest speaker meetings, social and networking events, and the Business of Sports Summit (BOSS). </p>
                     <ul class="involvement">
@@ -121,19 +118,22 @@
                         <li>Events hosted: Fall Hayride, MSU Athletics Venue Tours, Upcoming Spring Trip</li>
                         <li>Mentor to 2 Mentees through FLISE Connect</li>
                     </ul>
-                    <img src="Images/flise-logo.png" id="borderexception" alt=""> 
+                    <img src="Images/flise-logo.png" id="borderexception" alt="FLISE logo"> 
                 </div>
                 
             </article>
             <article class="format2">
                 <h3>Research</h3>
                 <div class="gallery2">
-                    <p class="description">As a professorial assistant at Michigan State University, I work on a research team under the direction of Dr. Allison Eden in the College of Communication Arts and Sciences. Currently, three of our studies will be presented as top papers at the 2026 National Communication Association Convention and in the early stages of publication.<br><br>My presentation at the University Undergraduate Research and Arts Forum (UURAF) on distinguishing enjoyment from appreciation in film gratification was awarded 3rd Place in my division.</p>  
-                    <img id="researchImage" src="Images/research-uuraf.JPG" alt="">                  
+                    <p class="description">As a professorial assistant at Michigan State University, I work on a research team under the direction of Dr. Allison Eden in the College of Communication Arts and Sciences. Three of our studies were presented and accepted as top papers at the 2026 National Communication Association Convention and in the early stages of publication.</p>
+                    <ul class="involvement">
+                        <li>Research Interests: Enjoyment & Appreciation in Entertainment, Phone-Free Listening Events</li>
+                        <li>Third Place at University Undergraduate Research and Arts Forum (UURAF) 2026 in Communication Arts and Sciences</li>
+                    </ul>
+                    <img id="researchImage" src="Images/research-uuraf.JPG" alt="My presentation at UURAF 2026">                  
                 </div>
-                
             </article>
-            <article class="format1">
+            <article>
                 <h3>Study Abroad</h3>
                 <p class="description">In June 2026, I studied International Advertising at Cannes Lions 2026 through the MSU College of Communication Arts and Sciences. </p>
                 <ul class="involvement">
@@ -142,16 +142,16 @@
                 </ul>
                 <div class="gallery">
                     <figure class="photo-card">
-                        <img class="example1" src="Images/france-culture.jpeg" alt="">
-                        <p class="caption1">Practiced My French & Immersed Myself in Culture</p>
+                        <img src="Images/france-culture.jpeg" alt="Food at a table in France">
+                        <figcaption>Practiced My French & Immersed Myself in Culture</figcaption>
                     </figure>
                     <figure class="photo-card">
-                        <img class="example2" src="Images/france-panels.jpeg" alt="">
-                        <p class="caption2">Attended Panels & Company Visits</p>
+                        <img src="Images/france-panels.jpeg" alt="Me at Spotify Beach during Cannes Lions 2026">
+                        <figcaption>Attended Panels & Company Visits</figcaption>
                     </figure>
                     <figure class="photo-card">
-                        <img class="example3" src="Images/france-keynote.jpeg" alt="">
-                        <p class="caption3">Listened to Keynote Speakers, Notably Oprah Winfrey</p>
+                        <img src="Images/france-keynote.jpeg" alt="Oprah Winfrey's keynote presentation">
+                        <figcaption>Listened to Keynote Speakers, Notably Oprah Winfrey</figcaption>
                     </figure>
                 </div>
             </article>
@@ -160,10 +160,10 @@
         <section id="Affiliations" class="scrollRevealParts">
             <h2 class="section"><span class="num">03</span>Affiliations</h2>
             <ul>
-                <li id="a1">MSU Honors College</li>
-                <li id="a2">MSU Broad College of Business</li>
-                <li id="a3">MSU College of Communication Arts and Sciences</li>
-                <li id="a4">GRAMMY U</li>
+                <li>MSU Honors College</li>
+                <li>MSU Broad College of Business</li>
+                <li>MSU College of Communication Arts and Sciences</li>
+                <li>GRAMMY U</li>
             </ul>
         </section>
         <section id="Contact" class="scrollRevealParts">

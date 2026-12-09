@@ -51,7 +51,9 @@ Following its founding in December 2025, I joined Bogue Street Records as a Stud
 I serve as the Event Management Chair for Future Leaders in Sports and Entertainment, an organization within the Broad College of Business. My role involves planning events like stadium tours, sports game outings, and our inaugural Fall Hayride and Spring Trip for 50+ members.
 
 # Project 5: Research
-As a professorial assistant at Michigan State University, I work on a research team under the direction of Dr. Allison Eden in the College of Communication Arts and Sciences. Currently, three of our studies will be presented as top papers at the 2026 National Communication Association Convention and in the early stages of publication.<br><br>My presentation at the University Undergraduate Research and Arts Forum (UURAF) on distinguishing enjoyment from appreciation in film gratification was awarded 3rd Place in my division.
+As a professorial assistant at Michigan State University, I work on a research team under the direction of Dr. Allison Eden in the College of Communication Arts and Sciences. Three of our studies were presented and accepted as top papers at the 2026 National Communication Association Convention and in the early stages of publication.
+* Research Interests: Enjoyment & Appreciation in Entertainment, Phone-Free Listening Events
+* Third Place at University Undergraduate Research and Arts Forum (UURAF) 2026 in Communication Arts and Sciences
 
 # Project 6: Study Abroad
 In June 2026, I received the Bruce E. McDonald Education Abroad Scholarship and attended Cannes Lions as an education abroad experience in International Advertising. During my two weeks à la Côte d'Azur, I traveled to Nice, Monaco, Cannes, and Antibes.

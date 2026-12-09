@@ -29,7 +29,9 @@ darkModeToggle.addEventListener('click', () => {
   }
 
   darkModeToggle.textContent = isDarkMode ? 'Light Mode' : 'Dark Mode';
+  darkModeToggle.setAttribute('aria-pressed', isDarkMode.toString());
 });
+darkModeToggle.textContent = isDarkMode ? 'Light Mode' : 'Dark Mode';
 
 ScrollReveal().reveal('.scrollRevealParts', {delay:200});
 
@@ -56,4 +58,54 @@ $('.slickClass').slick({
   arrows: true,
   infinite: false,
   adaptiveHeight: true
+});
+
+/* Lines 62-109 written with Copilot */
+
+const highlight = document.createElement("div");
+highlight.className = "cursor-highlight";
+document.body.append(highlight);
+
+let targetX = 0;
+let targetY = 0;
+let currentX = 0;
+let currentY = 0;
+let frame = null;
+let hasMoved = false;
+
+function animateHighlight() {
+  currentX += (targetX - currentX) * 0.18;
+  currentY += (targetY - currentY) * 0.18;
+
+  highlight.style.left = `${currentX}px`;
+  highlight.style.top = `${currentY}px`;
+
+  if (Math.abs(targetX - currentX) < 0.1 &&
+      Math.abs(targetY - currentY) < 0.1) {
+    currentX = targetX;
+    currentY = targetY;
+    highlight.style.left = `${currentX}px`;
+    highlight.style.top = `${currentY}px`;
+    frame = null;
+    return;
+  }
+
+  frame = requestAnimationFrame(animateHighlight);
+}
+
+document.addEventListener("pointermove", (event) => {
+  targetX = event.clientX;
+  targetY = event.clientY;
+
+  if (!hasMoved) {
+    currentX = targetX;
+    currentY = targetY;
+    highlight.style.left = `${currentX}px`;
+    highlight.style.top = `${currentY}px`;
+    hasMoved = true;
+  }
+
+  if (frame === null) {
+    frame = requestAnimationFrame(animateHighlight);
+  }
 });

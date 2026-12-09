@@ -948,3 +948,21 @@ After improving the content on my project cards, I wanted to fix formatting and 
     ** Prompt: ** I want to shrink the main text on my photo-cards (descriptions and ul/li) and increase the negative space between the text and the border of the card by 15px. Make the description text the same size as the li text and the image captions. Also, make the involvement ul fall directly under the description and to the left of the image in web view for format2.
     ** Prompt: ** Increase the size of my affiliations cards to 30px in web view, and proportionally adjust to match in mobile
     ** Prompt: ** Increase the padding on those affiliations cards as well, making them all the same size, and stacking in mobile.
+
+Sony Music uses a cursor highlight that I've been inspired by since starting this project. I did some research, and found no existing API, so I used Copilot to write JavaScript to recreate something similar.
+    ** Prompt: ** Sony music uses a really cool textured cursor highlight that I would love to implement using a central polka dot gradient grid, 75px in diameter, to highlight the cursor. Without changing any files, how would I do this?
+    ** Prompt: ** I really like that, make it 150px in diameter and the dots should be my Red, and the background of it transparent.
+    ** Prompt: ** Make the dots slightly bigger and closer together, and make it appear layered underneath the current cards, banners, images, and text
+    ** Prompt: ** how do i make it look more gradient, like it's scrolling across an existing image and just revealing ever so slightly what's in that section? more fluid
+    ** Prompt: ** how to do the requestAnimationFrame
+    ** Prompt: ** is there any duplicate or unused javascript or css?
+    ** Prompt: ** how do i switch the cursor effect to be a css rule and switch with dark mode
+    ** Prompt: ** which lines of javascript should i delete specifically
+    ** Prompt: ** It's not working anymore
+
+I used Copilot to correct my semantic markup and find areas for me to improve
+    ** Prompt: ** Does my code have proper semantic markup (aria labels & landmark elements)? If not, what lines are problematic and how do I fix them? Do not make any changes in my code files
+    ** Prompt: ** how is it now?
+    ** Prompt: ** Does everything look good now?
+    ** Prompt: ** make the correct change to utilities.js
+    ** Prompt: ** Update style.css to match the new figcaptions instead of p for the photocard captions
