@@ -966,3 +966,8 @@ I used Copilot to correct my semantic markup and find areas for me to improve
     ** Prompt: ** Does everything look good now?
     ** Prompt: ** make the correct change to utilities.js
     ** Prompt: ** Update style.css to match the new figcaptions instead of p for the photocard captions
+
+** 12/11/26 **
+
+I wanted to make my affiliations clickable links, and struggled to do so without triggering a W3C error because a is not a valid child of ul.
+    ** Prompt: ** I want my whole pill for the affiliations to click as a link, but a is not a valid child of ul. How do I fix this?

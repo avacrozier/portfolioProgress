@@ -273,24 +273,34 @@ li{
     gap: 8px;
 }
 
-#Affiliations li{
+/* Updated with Copilot to make Affiliations pills, not text, clickable links */
+
+#Affiliations li {
+    list-style-type: none;
+    margin-left: 0;
+}
+
+/* Updated with Copilot to make Affiliations pills, not text, clickable links */
+
+#Affiliations a {
     display: grid;
     place-items: center;
     box-sizing: border-box;
-    width: auto;
+    width: 100%;
     text-align: center;
     font-size: 18px;
     min-height: 130px;
     padding: 20px;
-    /* I used gemini to remove the bullet points*/
-    list-style-type: none;
     background-color: var(--myLightBlue);
     border-radius: 10px;
-    margin-left: 0;
     font-family: var(--headerFont);
+    color: var(--myBlue);
+    text-decoration: none;
 }
 
-#Affiliations ul :hover {
+/* Updated with Copilot to make Affiliations pills, not text, clickable links */
+#Affiliations a:hover,
+#Affiliations a:focus-visible {
     background-color: var(--myBlue);
     color: var(--myYellow);
 }
@@ -481,7 +491,7 @@ h3 a:hover{
     .photo-card figcaption {
          font-size: 18px;
         }
-    #Affiliations li {
+    #Affiliations a {
         font-size: 24px;
     }
     .contact-card {
@@ -538,7 +548,7 @@ h3 a:hover{
     h3 {
         font-size: 35px;
     }
-    #Affiliations li {
+    #Affiliations a {
         font-size: 30px;
     }
     #Affiliations ul {
